@@ -1,0 +1,46 @@
+pipeline {
+    agent any
+    tools {
+        jdk 'JAVA_HOME'
+        maven 'MAVEN_HOME'
+    }
+    stages {
+        stage('git repo & clean') {
+            steps {
+                bat "rmdir /s /q maven || exit 0"
+                bat "git clone https://github.com/kruthin2006/maven.git"
+                bat "mvn clean -f maven/pom.xml"
+            }
+        }
+        stage('install') {
+            steps {
+                bat "mvn install -f maven/pom.xml"
+            }
+        }
+        stage('test') {
+            steps {
+                bat "mvn test -f maven/pom.xml"
+            }
+        }
+        stage('package') {
+            steps {
+                bat "mvn package -f maven/pom.xml"
+            }
+        }
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
